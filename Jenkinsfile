@@ -120,10 +120,9 @@ pipeline {
             echo 'Pipeline en échec : consulter le stage et les rapports de tests.'
         }
     }
-    pipeline {
-        agent any
+    agent any
         triggers {
             githubPush()
         }
-        environment { ... }
+   
 }
