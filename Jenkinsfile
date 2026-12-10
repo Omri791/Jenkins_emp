@@ -6,17 +6,17 @@ pipeline {
     /* Variables globales */
     environment {
         // Nom local de l'image 
-        BACKEND_IMAGE = ""
-        FRONTEND_IMAGE = ""
-        DOCKERHUB_CREDENTIALS = ""
+        BACKEND_IMAGE = "emp_backend"
+        FRONTEND_IMAGE = "emp_frontend"
+        DOCKERHUB_CREDENTIALS = "dockerhub-cred"
         
         // Repo folders
         
-        BACKEND = ""
-        FRONTEND = ""
+        BACKEND = "emp_backend"
+        FRONTEND = "emp_frontend"
 
         // URL du repo GitHub
-        GIT_REPO = ""
+        GIT_REPO = "https://github.com/Omri791/Jenkins_emp.git"
     }
 
     stages {
@@ -28,7 +28,7 @@ pipeline {
                 /* Clone le repo avec tes identifiants Jenkins ''
                    - branch: mets 'main' ou 'master' selon ta branche */
                 git branch: 'main',
-                    credentialsId: '',
+                    credentialsId: 'github-cred',
                     url: "${GIT_REPO}"
             }
         }
@@ -97,7 +97,7 @@ pipeline {
                 */
                 script {
                     withCredentials([usernamePassword(
-                        credentialsId: '',
+                        credentialsId: 'dockerhub-cred',
                         usernameVariable: 'DOCKERHUB_USER',
                         passwordVariable: 'DOCKERHUB_PASS'
                     )]) {
@@ -132,7 +132,7 @@ pipeline {
                 */
                 script {
                     withCredentials([usernamePassword(
-                        credentialsId: '',
+                        credentialsId: 'dockerhub-cred',
                         usernameVariable: 'DOCKERHUB_USER',
                         passwordVariable: 'DOCKERHUB_PASS'
                     )]) {
