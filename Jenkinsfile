@@ -36,8 +36,8 @@ pipeline {
         stage('Tests unitaires - Spring Boot') {
             steps {
                 dir('emp_backend') {
-                    sh 'chmod +x mvnw'
-                    sh './mvnw -B -Dtest=EmployeeControllerUnitTest test'
+                    bat 'chmod +x mvnw'
+                    bat './mvnw -B -Dtest=EmployeeControllerUnitTest test'
                 }
             }
         }
@@ -45,7 +45,7 @@ pipeline {
         stage('Tests d’intégration - Spring Boot + H2') {
             steps {
                 dir('emp_backend') {
-                    sh './mvnw -B -Dtest=EmployeeControllerIntegrationTest test'
+                    bat './mvnw -B -Dtest=EmployeeControllerIntegrationTest test'
                 }
             }
         }
@@ -53,7 +53,7 @@ pipeline {
         stage('Package Backend') {
             steps {
                 dir('emp_backend') {
-                    sh './mvnw -B -DskipTests package'
+                    bat './mvnw -B -DskipTests package'
                 }
             }
         }
@@ -65,10 +65,10 @@ pipeline {
 
                     /* On construit l'image Docker en tag 'latest'
                     Le Dockerfile doit être à la racine du repo */
-                //sh """
+                //bat """
                 //    docker build -t ${BACKEND_IMAGE}:latest ${BACKEND}
                 //"""
-                sh 'docker build -t ${BACKEND_IMAGE}:latest ${BACKEND}'            
+                bat 'docker build -t ${BACKEND_IMAGE}:latest ${BACKEND}'            
             }
         }
                 
@@ -78,10 +78,10 @@ pipeline {
 
                  /* On construit l'image Docker en tag 'latest'
                     Le Dockerfile doit être à la racine du repo */
-                /*sh """
+                /*bat """
                     docker build -t ${FRONTEND_IMAGE}:latest ${FRONTEND}
                 """*/
-                sh 'docker build -t ${FRONTEND_IMAGE}:latest ${FRONTEND}'
+                bat 'docker build -t ${FRONTEND_IMAGE}:latest ${FRONTEND}'
             }
         }
             
@@ -103,18 +103,18 @@ pipeline {
                     )]) {
 
                         // login Docker Hub
-                        sh """
+                        bat """
                             echo "${DOCKERHUB_PASS}" | docker login -u "${DOCKERHUB_USER}" --password-stdin
                         """
 
                         // retag l'image locale avec ton namespace Docker Hub
-                        sh """
+                        bat """
                             docker tag ${BACKEND_IMAGE}:latest ${DOCKERHUB_USER}/${BACKEND_IMAGE}:latest
                             docker push ${DOCKERHUB_USER}/${BACKEND_IMAGE}:latest
                         """
 
                         // logout 
-                        sh "docker logout"
+                        bat "docker logout"
                     }
                 }
             }
@@ -138,18 +138,18 @@ pipeline {
                     )]) {
 
                         // login Docker Hub
-                        sh """
+                        bat """
                             echo "${DOCKERHUB_PASS}" | docker login -u "${DOCKERHUB_USER}" --password-stdin
                         """
 
                         // retag l'image locale avec ton namespace Docker Hub
-                        sh """
+                        bat """
                             docker tag ${FRONTEND_IMAGE}:latest ${DOCKERHUB_USER}/${FRONTEND_IMAGE}:latest
                             docker push ${DOCKERHUB_USER}/${FRONTEND_IMAGE}:latest
                         """
 
                         // logout 
-                        sh "docker logout"
+                        bat "docker logout"
                     }
                 }
             }
@@ -157,7 +157,7 @@ pipeline {
 
         stage('Déploiement avec Docker Compose') {
             steps {
-                sh 'docker compose up -d'
+                bat 'docker compose up -d'
             }
         }
 
